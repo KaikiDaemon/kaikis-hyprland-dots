@@ -1,0 +1,69 @@
+{
+  "position": "top",
+  "spacing": 4,
+  "modules-left": ["clock", "hyprland/workspaces"],
+  "modules-center": ["mpris", "hyprland/window"],
+  "modules-right": ["tray", "hyprland/windowcount", "pulseaudio", "custom/exit"],
+  "margin-top": 4,
+  "margin-left": 4,
+  "margin-right": 4,
+  "margin-bottom": 0,
+
+  "group/tray": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 500,
+      "transition-left-to-right": false,
+      "click-to-reveal": false
+    },
+    "modules": ["custom/traybutton", "tray"]
+  },
+
+  "tray": {
+    "icon-size": 21,
+    "spacing": 10,
+    "show-passive-items": true,
+    "ignore-list": ["blueman", "Network"]
+  },
+
+  "clock": {
+    "format": "{:%a %b %d %H:%M}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+
+  "pulseaudio": {
+    "format": "   {volume}%",
+    "format-muted": "",
+    "on-click": "pavucontrol",
+    "on-click-right": "blueman-manager",
+    "tooltip-format": "Left: audio\nRight: bluetooth"
+  },
+
+  "mpris": {
+    "format": "{title} - {artist}",
+    "tooltip-format": "Click to play/Pause"
+  },
+
+  "custom/exit": {
+    "format": "",
+    "on-click": "~/.config/rofi/scripts/powermenu.sh",
+    "on-click-right": "~/.config/rofi/scripts/power.sh exit",
+    "tooltip-format": "Left: Power menu\nRight: Lock screen"
+  },
+
+  "hyprland/workspaces": {
+    "format": "{name}"
+  },
+
+  "hyprland/windowcount": {
+    "format": "Open: {}",
+    "format-empty": "Empty"
+  },
+
+  "hyprland/window": {
+	"format": "{initialTitle}",
+  "tooltip-format": "{title}",
+  "separate-outputs": true,
+  "fallback": "No App Open."
+  }
+}
