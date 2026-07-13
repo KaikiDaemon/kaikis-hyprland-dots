@@ -1,12 +1,13 @@
 # Git Information
 
 - Repository: https://github.com/KaikiDaemon/kaikis-hyprland-dots
-- Intended visibility: public
-- Current version: 1.0.0-1.0
+- Visibility: public
+- Current version: 1.0.0
 - Default branch: main
-- Remote status: not created
-- Last push: never
-- Last pull or fetch: never
-- Commit preference: review staged contents before the initial commit
-- Publication requires explicit confirmation
-- Never store credentials in this repository
+- Remote: `origin`
+- Last push: 2026-07-12
+- Last pull or fetch: 2026-07-12
+- Latest release: `1.0.0` (2026-07-12)
+- Commit preference: focused commits after review
+- Authentication: use GitHub CLI or another secure credential mechanism;
+  never store credentials in this repository

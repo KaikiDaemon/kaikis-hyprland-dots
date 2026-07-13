@@ -4,57 +4,116 @@ Personal Hyprland desktop configuration for Arch Linux.
 
 ## Included
 
-Hyprland, Hyprpaper, Waybar, Rofi, Mako, Kitty, nwg-look, and selected GTK
-settings. Only an explicit allowlist is tracked.
+- Hyprland and Hyprpaper
+- Waybar
+- Rofi
+- Mako
+- Kitty
+- nwg-look
+- Selected GTK 3 and GTK 4 settings
+- Dependency checker
+- Non-destructive first-run installer
+- Backup rollback utility
+
+Only an explicit file allowlist is tracked.
+
+## First-time installation
+
+Clone the repository and enter it:
+
+    git clone https://github.com/KaikiDaemon/kaikis-hyprland-dots.git
+    cd kaikis-hyprland-dots
+
+Check dependencies:
+
+    ./check-dependencies.sh
+
+Install after reviewing the repository:
+
+    ./install.sh
+
+The installer:
+
+- never uses `sudo` or installs packages;
+- prints missing required and optional dependencies;
+- attempts a desktop notification when no terminal is attached;
+- requires confirmation unless `--yes` is supplied;
+- backs up existing destination files before replacing them;
+- preserves machine-local startup commands, wallpapers, GTK bookmarks, and
+  local GTK theme links;
+- records its latest backup for `rollback.sh`.
+
+For reviewed, non-interactive installation:
+
+    ./install.sh --yes
+
+Restore files saved by the latest installation:
+
+    ./rollback.sh
 
 ## Review before installation
 
-The monitor layout, keybindings, startup applications, and wallpaper paths are
-personal. Back up existing configuration and review every file before copying.
+This setup is personal and monitor-specific. Review at least:
+
+- `config/hypr/Monitors.lua`
+- `config/hypr/Keybinds.lua`
+- `config/hypr/AutoStart.lua`
+- `config/hypr/hyprpaper.conf`
 
 ## Wallpapers
 
-The original images are excluded because their sources and redistribution
+The original images are excluded because their source and redistribution
 licenses could not be verified. Supply your own images at:
 
-- ~/.config/hypr/wallpaper/BlueOutline.png
-- ~/.config/hypr/wallpaper/RedCyber.png
-- ~/.config/hypr/wallpaper/WallMonitorLarge.png
+- `~/.config/hypr/wallpaper/BlueOutline.png`
+- `~/.config/hypr/wallpaper/RedCyber.png`
+- `~/.config/hypr/wallpaper/WallMonitorLarge.png`
 
-Hyprpaper v0.8.4 did not expand tilde paths. AutoStart.lua repairs conventional
-/home/user wallpaper paths to match the account owning the active config.
+Hyprpaper v0.8.4 did not expand tilde paths. `AutoStart.lua` repairs
+conventional `/home/<user>/.config/hypr/wallpaper/` paths to match the
+account owning the active configuration.
 
 ## Local startup commands
 
-Put machine-only commands in ~/.config/hypr/AutoStart.local.lua. That file is
-ignored. The tracked startup configuration loads it only when it exists.
+Put machine-only commands in:
 
-Example: hl.exec_cmd("/path/to/a/local/application")
+    ~/.config/hypr/AutoStart.local.lua
+
+That file is ignored. The tracked startup configuration loads it only when
+present.
+
+Example:
+
+    hl.exec_cmd("/path/to/a/local/application")
 
 ## Dracula GTK theme
 
-The local GTK 4 CSS links point into /usr/share/themes/Dracula/gtk-4.0/.
+The local GTK 4 CSS links target:
+
+    /usr/share/themes/Dracula/gtk-4.0/
+
 Those absolute links are excluded. Install Dracula separately and recreate
 the links locally if desired.
 
 ## Dependencies
 
-Observed components include Hyprland, Hyprpaper, Waybar, Rofi, Mako, Kitty,
-Nautilus, LibreWolf, Spotify Launcher, Discord, ani-cli, Hyprshot, WirePlumber,
-libpulse, Playerctl, Pavucontrol, brightnessctl, jq, nwg-look, GTK 3, GTK 4,
-and the Dracula GTK theme.
+Run `./check-dependencies.sh` for authoritative command-level results.
+See `docs/DEPENDENCIES.md` for required and optional components.
 
-brightnessctl was previously detected as missing despite being referenced by
-brightness keybindings.
+Package names vary by distribution. The installer reports missing software
+but intentionally does not install system packages.
 
-## Installation and rollback
+## Backup and rollback
 
-Back up matching directories under ~/.config. Copy the reviewed contents of
-config into ~/.config, provide wallpapers, add local startup commands, and
-adjust monitor names. To roll back, restore the backup and restart affected
-desktop components or enter a fresh Hyprland session.
+Backups are stored under:
+
+    ~/.local/state/kaikis-hyprland-dots/backups/
+
+The latest backup path is recorded for `rollback.sh`. Rollback restores files
+that existed before installation; it does not remove newly installed files
+that had no previous version.
 
 ## License
 
-Original configuration and documentation are MIT licensed. Excluded
-third-party assets are not covered.
+Original configuration, scripts, and documentation are licensed under MIT.
+Excluded third-party assets are not covered.

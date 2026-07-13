@@ -114,7 +114,7 @@ local function load_local_startup()
         return
     end
 
-    local directory = source:sub(2):match("^(.*)/AutoStart%%.lua$")
+    local directory = source:sub(2):match("^(.*)/AutoStart%.lua$")
     if not directory then
         return
     end

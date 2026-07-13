@@ -1,20 +1,22 @@
 # Roadmap
 
-## Initial publication
+## 1.0.0
 
 - [x] Inventory active configuration
-- [x] Use an explicit allowlist
-- [x] Exclude bookmarks and absolute GTK theme links
-- [x] Separate local startup commands
-- [x] Exclude wallpapers with unknown licensing
-- [x] Add documentation and MIT license
-- [ ] Review staged contents
-- [ ] Confirm public publication
-- [ ] Create and push the GitHub repository
-- [ ] Verify the published branch
+- [x] Use an explicit publication allowlist
+- [x] Exclude personal and unlicensed assets
+- [x] Separate machine-local startup commands
+- [x] Publish and verify the public repository
+- [x] Add a non-destructive first-run installer
+- [x] Add dependency checks and notification fallback
+- [x] Add backup and rollback support
+- [x] Complete static, privacy, and isolated installation tests
+- [x] Commit and push release documentation
+- [x] Tag and publish release 1.0.0
+- [x] Verify the GitHub release
 
 ## Future
 
-- Add a non-destructive installer
-- Add dependency checks and automated validation
-- Replace excluded wallpapers with licensed assets
+- Test on additional distributions and home-directory layouts
+- Add verified, redistributable wallpaper assets
+- Add optional package-manager guidance without privileged automation
