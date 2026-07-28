@@ -1,0 +1,2 @@
+# Ordered dual-monitor pair base names (<name>1.png and <name>2.png).
+KarasuNight

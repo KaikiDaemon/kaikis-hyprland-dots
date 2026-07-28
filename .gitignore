@@ -1,20 +1,27 @@
-config/hypr/AutoStart.local.lua
-config/hypr/wallpaper/
-config/gtk-3.0/bookmarks
-config/gtk-4.0/gtk.css
-config/gtk-4.0/gtk-dark.css
-*.png
-*.jpg
-*.jpeg
-*.webp
-**/.cache/
-**/Cache/
-**/cache/
-**/*.log
-**/*.tmp
-**/*.bak
-**/*~
-**/.comment-cleanup-backup*/
-**/.pre-comment-rewrite-backup*/
+# Machine/user overrides
+hypr/Local.lua
+hypr/wallpaper-switcher.env
+
+# Local wallpaper additions (the seeded KarasuNight pair and its ordered list are tracked)
+hypr/wallpaper/*.png
+hypr/wallpaper/*.jpg
+hypr/wallpaper/*.jpeg
+hypr/wallpaper/*.webp
+!hypr/wallpaper/KarasuNight1.png
+!hypr/wallpaper/KarasuNight2.png
+
+# Generated and runtime state
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.cache/
+.local/
+state.json
+session.json
+controller.lock
+
+# Editor/OS noise
+*~
+*.swp
 .DS_Store
-Thumbs.db

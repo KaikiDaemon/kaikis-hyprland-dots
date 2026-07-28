@@ -1,0 +1,10 @@
+[Unit]
+Description=Advance wallpaper pair every 15 minutes on wall-clock boundaries
+PartOf=graphical-session.target
+
+[Timer]
+OnCalendar=*-*-* *:00,15,30,45:00
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=false
+Unit=wallpaper-switcher.service

@@ -1,0 +1,9 @@
+[Unit]
+Description=Apply the next validated dual-monitor wallpaper pair
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/hypr/wallpaper-switcher.env
+ExecStart=%h/.config/hypr/wallpaper-switcher.py scheduled

@@ -1,8 +1,0 @@
-
-//@theme "~/.config/rofi/theme.rasi"
-
-configuration {
-	modi: "drun,window,calc";
-}
-
-@theme "/usr/share/rofi/themes/material.rasi"

@@ -1,0 +1,14 @@
+/* Rofi color palette.
+ * File: colors.rasi ~/.config/rofi/colors.rasi
+ * Purpose: Supplies complete variables for retained local and active power themes.
+ */
+* {
+    red: #ffb4ab;
+    error: #ffb4ab;
+    primary: #b4c5ff;
+    active: #b4c5ff;
+    fground: #1e1f25;
+    surface: #1e1f25;
+    inverse-surface: #ffffff;
+    hover: #3c3e4c;
+}

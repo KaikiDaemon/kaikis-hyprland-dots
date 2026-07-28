@@ -1,0 +1,10 @@
+[Unit]
+Description=Advance wallpaper pair hourly on the hour
+PartOf=graphical-session.target
+
+[Timer]
+OnCalendar=*-*-* *:00:00
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=false
+Unit=wallpaper-switcher.service

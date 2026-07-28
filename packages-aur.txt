@@ -1,0 +1,7 @@
+# Installed provider for the configured waybar executable
+waybar-git
+
+# Referenced foreign applications and theme
+ani-cli
+dracula-gtk-theme
+librewolf-bin
