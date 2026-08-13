@@ -1,0 +1,13 @@
+/* Kaiki's Rofi launcher config.
+ * File: config.rasi ~/.config/rofi/config.rasi
+ * Purpose: Configures launcher modes and activates the installed Material theme.
+ */
+
+
+//@theme "~/.config/rofi/theme.rasi"
+
+configuration {
+	modi: "drun,window,calc";
+}
+
+@theme "/usr/share/rofi/themes/material.rasi"

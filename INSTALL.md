@@ -1,40 +1,65 @@
 # Install and restore
 
-This repository does not install packages, enable services, or overwrite files automatically. Back up existing configuration first.
+Nothing in this repository installs packages, overwrites local files, or
+enables services automatically. Back up `~/.config` first.
 
-## 1. Review dependencies
+## 1. Review the machine-specific policy
 
-Review `packages-official.txt`, `packages-aur.txt`, and `flatpaks.txt`. Remove optional applications and ignore the NVIDIA examples when they do not apply. Inspect AUR PKGBUILDs; never run an AUR helper with `sudo`.
+Before copying files, inspect:
 
-## 2. Create the local machine file
+- `config/hypr/Workspaces.lua` for monitor names, modes, positions, and
+  workspace placement;
+- `config/hypr/Session.lua` for NVIDIA values and startup applications;
+- `config/hypr/Controls.lua` for launchers, paths, and key bindings;
+- `config/fastfetch/config.jsonc` for workstation-specific `/home/kaiki/Games`,
+  `/home/kaiki/Videos`, and `/home/kaiki/VM` disk entries;
+- `config/systemd/user/` for hardware-specific services.
 
-Copy `hypr/Local.example.lua` to `hypr/Local.lua`. The destination is gitignored. Set output names/modes/layout, workspace placement, optional GPU environment values, launcher overrides, and startup commands. Keep valid Lua syntax. Use `hyprctl monitors` to obtain output names.
+Use `hyprctl monitors` from a working Hyprland session to discover the target
+machine's actual output names. Remove NVIDIA values on non-NVIDIA systems.
 
-The included wallpaper pair is ready in `hypr/wallpaper/`. To use it, set `wallpaper_enabled = true` and set `left_output`/`right_output` in `hypr/Local.lua`. If those output names differ from the controller defaults (`MONITOR-1`/`MONITOR-2`), also copy `hypr/wallpaper-switcher.env.example` to the ignored `hypr/wallpaper-switcher.env` and set the same names. No environment file is needed when the defaults match.
+## 2. Review dependencies
 
-## 3. Review wallpapers
+Read [DEPENDENCIES.md](DEPENDENCIES.md). Install only the applications and
+hardware support appropriate to the target machine.
 
-The tracked `hypr/wallpaper/wallpapers.txt` supplies the ordered default pair. Follow `hypr/wallpaper/README.md` to add local pairs or change ordering. Hyprpaper can run without configured media while switching is disabled.
+## 3. Copy configuration
 
-## 4. Copy configuration
+After reviewing and editing a local working copy, merge the contents of
+`config/` into `~/.config/` with explicit modes. This avoids inheriting
+misleading permission bits when the authoritative clone is on CIFS/SMB.
 
-Preserve modes and symlinks while copying these directories to `~/.config`: `gtk-3.0`, `gtk-4.0`, `hypr`, `kitty`, `mako`, `nwg-look`, `rofi`, `systemd/user`, and `waybar`. Root documentation, manifests, `NODES.tsv`, and `MANIFEST.sha256` are not runtime files.
+```sh
+rsync -rltpn --itemize-changes --chmod=D755,F644,Fugo+X config/ "$HOME/.config/"
+rsync -rltp --chmod=D755,F644,Fugo+X config/ "$HOME/.config/"
+```
 
-The executable files are `hypr/wallpaper-switcher.py`, `rofi/scripts/power.sh`, and `rofi/scripts/powermenu.sh`. The GTK4 symlinks intentionally target the installed Dracula theme under `/usr/share/themes/Dracula/gtk-4.0`.
+`Fugo+X` restores execute bits only for source files that already have an
+execute bit; ordinary configuration files remain mode `0644`.
 
-Run `systemctl --user daemon-reload` after copying user units. Do not enable the wallpaper timers; the controller starts and stops one timer for the active session. Log out and back in after reviewing the Hyprland configuration.
+Always inspect the dry run. Neither command deletes unrelated local files.
 
-## 5. Static verification
+Run `systemctl --user daemon-reload` after copying user units. Enable only the
+units deliberately selected for that machine.
+
+## 4. Static verification
 
 From the repository root:
 
 ```sh
 sha256sum -c MANIFEST.sha256
-python3 -c 'import ast,pathlib; ast.parse(pathlib.Path("hypr/wallpaper-switcher.py").read_text())'
-luac -p hypr/*.lua
-bash -n rofi/scripts/*.sh
-systemd-analyze --user verify systemd/user/wallpaper-switcher.service systemd/user/wallpaper-switcher-*.timer
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+luac -p config/hypr/*.lua tests/test_session.lua
+lua tests/test_session.lua "$PWD"
+bash -n config/rofi/scripts/*.sh
+systemd-analyze --user verify config/systemd/user/*.service config/systemd/user/*.timer
 git diff --check
 ```
 
-After installation, verify Hyprland/Hyprpaper version compatibility, output mapping, Waybar/Mako/Rofi, media and screenshot bindings, power confirmations, and (if enabled) wallpaper discovery and cycling.
+Some systemd verification may report unavailable host executables when run on
+a different machine. Treat those as compatibility findings, not permission to
+enable the affected service.
+
+After installation, verify output topology, application startup, workspace
+routing, Waybar, Mako, Rofi, and media and screenshot bindings from a
+disposable session before relying on it.

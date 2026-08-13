@@ -1,14 +1,22 @@
-# Machine/user overrides
-hypr/Local.lua
-hypr/wallpaper-switcher.env
+# Authentication and machine-local state
+config/gh/
+config/**/hosts.yml
+config/**/.env
+config/**/.env.*
+!config/**/.env.example
+!config/**/.env.*.example
+config/**/credentials*
+config/**/secrets*
+config/hypr/.wallpaper-switcher.lock
+config/systemd/user/*.target.wants/
+config/systemd/user/*.target.requires/
 
-# Local wallpaper additions (the seeded KarasuNight pair and its ordered list are tracked)
-hypr/wallpaper/*.png
-hypr/wallpaper/*.jpg
-hypr/wallpaper/*.jpeg
-hypr/wallpaper/*.webp
-!hypr/wallpaper/KarasuNight1.png
-!hypr/wallpaper/KarasuNight2.png
+# Local-only wallpaper subsystem (never redistributed)
+config/hypr/hyprpaper.conf
+config/hypr/wallpaper-switcher.py
+config/hypr/wallpaper/
+config/systemd/user/wallpaper-switcher.service
+config/systemd/user/wallpaper-switcher-*.timer
 
 # Generated and runtime state
 __pycache__/

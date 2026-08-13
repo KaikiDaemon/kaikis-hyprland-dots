@@ -1,19 +1,40 @@
 # Dependencies
 
-Package suggestions are split between `packages-official.txt`, `packages-aur.txt`, and `flatpaks.txt`. They are unversioned and Arch-oriented.
+This configuration targets Arch Linux and assumes a current Hyprland release
+with the Lua configuration API used by the files in `config/hypr/`.
 
-## Core and documented bindings
+## Desktop core
 
-Hyprland with its Lua configuration API, Hyprpaper, Waybar, Mako, Rofi with rofi-calc, Kitty, GTK 3/4, PipeWire/WirePlumber, systemd user services, D-Bus, UWSM, Python, Lua, procps, grep, libnotify, playerctl, hyprshot, Nautilus, LibreWolf, and the configured fonts/icons/themes. Nautilus and LibreWolf back the portable file-manager and browser bindings. Hyprland 0.56.1 and Hyprpaper 0.8.4 were the source versions; recheck APIs after upgrades.
+- Hyprland
+- Waybar, Mako, Rofi with rofi-calc (`calc` in `config/rofi/config.rasi`),
+  Kitty, and Fastfetch
+- GTK 3/4 and nwg-look
+- PipeWire/WirePlumber (`wpctl`)
+- UWSM (`config/rofi/scripts/power.sh`), systemd user services, and D-Bus
+- Python 3, Lua, procps, grep, and libnotify
 
-## Optional applications
+## Bound applications and utilities
 
-ani-cli, Discord, Spotify Launcher, Proton VPN, Pavucontrol, and Blueman are optional launcher, rule, click-action, or local-startup targets. ani-cli bindings and Discord/Spotify special-workspace routing/startup are shown only as commented local examples in `hypr/Local.example.lua`; fresh public defaults do not launch or route them.
+The current bindings or startup policy reference Nautilus, LibreWolf,
+Discord, Spotify Launcher, Proton VPN, ani-cli, playerctl, hyprshot,
+brightnessctl, pavucontrol, blueman-manager, and standard screenshot/media
+keys. Missing optional programs do not all fail gracefully; review
+`config/hypr/Controls.lua`, `config/hypr/Session.lua`, and
+`config/waybar/config.jsonc` before deployment.
 
-## Hardware-specific
+## Hardware-specific components
 
-NVIDIA packages and environment variables are examples only. Do not install or enable them on other GPUs. Output names, modes, positions, scale, and workspace affinity belong only in ignored `hypr/Local.lua`.
+`config/hypr/Session.lua` contains NVIDIA environment values. The systemd
+directory also contains workstation hardware services: `liquidctl` is required
+by `config/systemd/user/h100i-lights-off.service`, while
+`config/systemd/user/nvidia-fe-led-off.service` uses the optional external
+`%h/.local/bin/nvidia-fe-led` helper, which is not supplied by this repository.
+Before enabling the service, ensure that helper exists and is executable. If
+you do not have it, leave `nvidia-fe-led-off.service` disabled. Do not install
+or enable hardware support merely because its configuration is tracked here.
 
-## Assets and services
+## Local-only wallpaper policy
 
-The repository includes the generated KarasuNight dual-monitor pair and its ordered list. Additional wallpaper media is local and user-supplied. Wallpaper user units are static and should not be enabled; the session controller starts/stops the selected timer. Network, Bluetooth, VPN, and other system services are outside this repository and must be configured separately.
+Wallpaper images, the wallpaper catalog, Hyprpaper configuration, switcher
+automation, and related timer units are deliberately not published. Configure
+and maintain those components locally if desired.

@@ -1,0 +1,13 @@
+[Unit]
+Description=Turn off NVIDIA RTX 2060 SUPER FE lighting
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/nvidia-fe-led off
+RemainAfterExit=yes
+TimeoutStartSec=15
+
+[Install]
+WantedBy=graphical-session.target

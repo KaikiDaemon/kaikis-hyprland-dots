@@ -1,0 +1,188 @@
+{
+    "logo": {
+        "type": "auto",        // Logo type: auto, builtin, small, file, etc.
+        "source": "arch",      // Built-in logo name or file path
+        "width": 40,           // Width in characters
+        "height": 22,          // Height in characters
+        "padding": {
+            "top": 3,          // Top padding
+            "left": 0,         // Left padding
+            "right": 0         // Right padding
+        },
+    },
+    "modules": [
+         {
+            "type": "os",
+            "key": "OS       ",
+            "keyColor": "#B3D8FF",
+            "outputColor": "#037DFF",
+        },
+        {
+            "type": "kernel",
+            "key": "├kernel  ",
+            "keyColor": "#B3D8FF",
+            "outputColor": "#037DFF",
+        },
+        {
+            "type": "packages",
+            "format": "",
+            "key": "├Packages",
+            "keyColor": "#B3D8FF",
+            "outputColor": "#037DFF",
+        },
+        {
+            "type": "shell",
+            "key": "└Shell   ",
+            "keyColor": "#B3D8FF",
+            "outputColor": "#037DFF",
+        },
+        {
+            "type": "command",
+            "shell": "/bin/sh",
+            "text": "echo $(date '+%a %b, %H:%M %m/%d')",
+            "format": "{result}",
+            "key": "TIME     ",
+            "keyColor": "#9DD7EF",
+            "outputColor": "#3797ff",
+        },
+        {
+            "type": "uptime",
+            "key": "├Uptime  ",
+            "keyColor": "#9DD7EF",
+            "outputColor": "#3797ff",
+        },
+        {
+            "type": "command",
+            "shell": "/bin/sh",
+            "text": "born=$(stat -c %W /etc/machine-id 2>/dev/null); if [ \"$born\" -le 0 ] 2>/dev/null; then echo unknown; exit; fi; start=$(date -d \"@$born\" +%F); today=$(date +%F); years=0; months=0; cursor=$start; while next=$(date -d \"$cursor +1 year\" +%F 2>/dev/null) && [ \"$(date -d \"$next\" +%s)\" -le \"$(date -d \"$today\" +%s)\" ]; do cursor=$next; years=$((years+1)); done; while next=$(date -d \"$cursor +1 month\" +%F 2>/dev/null) && [ \"$(date -d \"$next\" +%s)\" -le \"$(date -d \"$today\" +%s)\" ]; do cursor=$next; months=$((months+1)); done; days=$((($(date -d \"$today\" +%s)-$(date -d \"$cursor\" +%s))/86400)); out=''; [ \"$years\" -gt 0 ] && out=\"$years year$([ \"$years\" -ne 1 ] && printf s)\"; [ \"$months\" -gt 0 ] && out=\"$out${out:+ }$months month$([ \"$months\" -ne 1 ] && printf s)\"; [ \"$days\" -gt 0 ] && out=\"$out${out:+ }$days day$([ \"$days\" -ne 1 ] && printf s)\"; [ -n \"$out\" ] && printf '%s\\n' \"$out\" || echo '0 days'",
+            "format": "{result}",
+            "key": "└Age     ",
+            "keyColor": "#9DD7EF",
+            "outputColor": "#3797ff",
+        },
+        {
+            "type": "wm",
+            "key": "WM       ",
+            "keyColor": "#9DD7EF",
+            "outputColor": "#6ab2ff",
+        },
+        {
+            "type": "icons",
+            "key": "├Icons   ",
+            "keyColor": "#9DD7EF",
+            "outputColor": "#6ab2ff",
+        },
+        {
+            "type": "cursor",
+            "key": "├Cursor  ",
+            "keyColor": "#9DD7EF",
+            "outputColor": "#6ab2ff",
+        },
+        {
+            "type": "terminal",
+            "key": "├Term    ",
+            "keyColor": "#9DD7EF",
+            "outputColor": "#6ab2ff",
+        },
+        {
+            "type": "terminalfont",
+            "key": "└T-Font  ",
+            "keyColor": "#9DD7EF",
+            "outputColor": "#6ab2ff",
+        },
+        {
+            "type": "chassis",
+            "format": "{1}",
+            "key": "PC       ",
+            "keyColor": "#87CEEB",
+            "outputColor": "#9dccff",
+        },
+        {
+            "type": "cpu",
+            "format": "{1}({3}Core {7}: {8})",
+            "key": "├CPU     ",
+            "keyColor": "#87CEEB",
+            "outputColor": "#9dccff",
+            "temp": true,
+        },
+        {
+            "type": "Board",
+            "format": "{}",
+            "key": "├Board   ",
+            "keyColor": "#87CEEB",
+            "outputColor": "#9dccff",
+        },
+        {
+            "type": "gpu",
+            "format": "{2} {4}",
+            "key": "├GPU     ",
+            "keyColor": "#87CEEB",
+            "temp": true,
+            "outputColor": "#9dccff",
+        },
+        {
+            "type": "memory",
+            "format": "{1}/{2}: {3}",
+            "key": "├Memory  ",
+            "keyColor": "#87CEEB",
+            "outputColor": "#9dccff",
+        },
+        {
+            "type": "display",
+            "key": "├Monitor ",
+            "keyColor": "#87CEEB",
+            "outputColor": "#9dccff",
+        },
+        {
+            "type": "sound",
+            "key": "└Audio   ",
+            "keyColor": "#87CEEB",
+            "outputColor": "#9dccff",
+        },
+        {
+            "type": "disk",
+            "folders": "/",
+            "format": "/: {1}/{2} ({3}) {9}",
+            "key": "Disk     ",
+            "keyColor": "#87CEEB",
+            "outputColor": "#9dccff",
+        },
+        {
+            "type": "disk",
+            "folders": "/home/kaiki/Games",
+            "format": "/Games: {1}/{2} ({3}) {9}",
+            "key": "├Disk    ",
+            "keyColor": "#87CEEB",
+            "outputColor": "#9dccff",
+        },
+        {
+            "type": "disk",
+            "folders": "/home",
+            "format": "/home: {1}/{2} ({3}) {9}",
+            "key": "├Disk    ",
+            "keyColor": "#87CEEB",
+            "outputColor": "#9dccff",
+        },
+        {
+            "type": "disk",
+            "folders": "/home/kaiki/Videos",
+            "format": "/Videos: {1}/{2} ({3}) {9}",
+            "key": "├Disk    ",
+            "keyColor": "#87CEEB",
+            "outputColor": "#9dccff",
+        },
+        {
+            "type": "disk",
+            "folders": "/home/kaiki/VM",
+            "format": "/VM: {1}/{2} ({3}) {9}",
+            "key": "└Disk    ",
+            "keyColor": "#87CEEB",
+            "outputColor": "#9dccff",
+        },
+        {
+            "type": "title",
+            "key": "-User:   ",
+            "outputColor": "#FFFFFF",
+        },
+    ]
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Turn off Corsair H100i lighting
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/liquidctl --match H100i set led color off
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,1 +1,0 @@
-# No Flatpak applications are required by this configuration.

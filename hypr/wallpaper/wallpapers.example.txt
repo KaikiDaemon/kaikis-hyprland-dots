@@ -1,3 +1,0 @@
-# Example ordered pair list for local replacement of wallpapers.txt.
-# Each base name requires <name>1.png and <name>2.png.
-KarasuNight
